@@ -1,0 +1,218 @@
+[
+  {
+    "id": "gaming.game-mode",
+    "name": "Game Mode",
+    "description": "Prioritizes the foreground game and pauses non-essential background tasks. Per-user.",
+    "category": "gaming",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "type": "DWORD", "value": "1", "offValue": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\GameBar", "name": "AllowAutoGameMode", "type": "DWORD", "value": "1", "offValue": "0" }
+    ]
+  },
+  {
+    "id": "gaming.auto-hdr",
+    "name": "Auto HDR",
+    "description": "Enables Auto HDR for supported SDR games on HDR-capable displays.",
+    "category": "gaming",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "warning": "Requires an HDR-capable display with HDR turned on in Windows display settings.",
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences", "name": "AutoHDREnable", "type": "DWORD", "value": "1", "offValue": "0" }
+    ]
+  },
+  {
+    "id": "gaming.hags",
+    "name": "Hardware-accelerated GPU Scheduling",
+    "description": "Lets the GPU manage its own VRAM scheduling. Requires a reboot to take effect.",
+    "category": "gaming",
+    "requiresAdmin": true,
+    "requiresRestart": true,
+    "registry": [
+      { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "HwSchMode", "type": "DWORD", "value": "2", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.hide-widgets",
+    "name": "Hide Widgets button",
+    "description": "Removes the Widgets (weather/news) button from the taskbar.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarDa", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.hide-search",
+    "name": "Hide Search box",
+    "description": "Hides the taskbar search field entirely.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "name": "SearchboxTaskbarMode", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.hide-chat",
+    "name": "Hide Chat button",
+    "description": "Removes the Teams Chat button from the taskbar.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarMn", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.hide-copilot",
+    "name": "Hide Copilot button",
+    "description": "Removes the Copilot button from the taskbar.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowCopilotButton", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.taskbar-align-left",
+    "name": "Align taskbar left",
+    "description": "Reverts the Windows 11 centered taskbar to the classic left alignment.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAl", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.show-file-extensions",
+    "name": "Show file extensions",
+    "description": "Always show file extensions in Explorer (.txt, .exe, etc.).",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "HideFileExt", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.show-hidden-files",
+    "name": "Show hidden files",
+    "description": "Reveals hidden files and folders in Explorer.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Hidden", "type": "DWORD", "value": "1", "offValue": "2" }
+    ]
+  },
+  {
+    "id": "shell.show-seconds-in-clock",
+    "name": "Show seconds in system clock",
+    "description": "Adds seconds to the taskbar clock. The canonical example of a tweaks.json entry.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowSecondsInSystemClock", "type": "DWORD", "value": "1", "offValue": "0" }
+    ]
+  },
+  {
+    "id": "shell.hide-start-recommended",
+    "name": "Hide Start \"Recommended\" section",
+    "description": "Removes the Recommended row from the Start menu (Pro / Enterprise / EDU).",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "warning": "Only takes effect on Pro, Enterprise, or Education editions.",
+    "registry": [
+      { "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer", "name": "HideRecommendedSection", "type": "DWORD", "value": "1", "offValue": "0" }
+    ]
+  },
+  {
+    "id": "privacy.disable-advertising-id",
+    "name": "Disable advertising ID",
+    "description": "Stops apps from getting a unique per-user advertising identifier for cross-app tracking.",
+    "category": "privacy",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "name": "Enabled", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "privacy.disable-suggested-content",
+    "name": "Disable Settings \"suggested content\"",
+    "description": "Hides Microsoft's suggested content cards in the Settings app.",
+    "category": "privacy",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338393Enabled", "type": "DWORD", "value": "0", "offValue": "1" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353694Enabled", "type": "DWORD", "value": "0", "offValue": "1" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353696Enabled", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "privacy.disable-tips",
+    "name": "Disable Tips and Tricks notifications",
+    "description": "Stops Windows from offering tips, tricks, and getting-started suggestions.",
+    "category": "privacy",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SoftLandingEnabled", "type": "DWORD", "value": "0", "offValue": "1" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338389Enabled", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "privacy.disable-app-launch-tracking",
+    "name": "Disable app launch tracking",
+    "description": "Stops Windows from tracking how often you launch each app to personalise Start search.",
+    "category": "privacy",
+    "requiresAdmin": false,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Start_TrackProgs", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "privacy.telemetry-basic",
+    "name": "Reduce telemetry to Required",
+    "description": "Limits Windows diagnostic data to the Required level (the lowest setting Microsoft allows on Pro).",
+    "category": "privacy",
+    "requiresAdmin": true,
+    "requiresRestart": false,
+    "warning": "Enterprise and Education can also set 0 (Security). On Pro, Required is the floor.",
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "name": "AllowTelemetry", "type": "DWORD", "value": "1", "offValue": "3" }
+    ]
+  },
+  {
+    "id": "privacy.disable-cortana",
+    "name": "Disable Cortana",
+    "description": "Turns off Cortana entirely. Search still works.",
+    "category": "privacy",
+    "requiresAdmin": true,
+    "requiresRestart": false,
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "name": "AllowCortana", "type": "DWORD", "value": "0", "offValue": "1" }
+    ]
+  },
+  {
+    "id": "shell.classic-context-menu",
+    "name": "Classic right-click menu",
+    "description": "Restores the full Windows 10 context menu in Windows 11 instead of 'Show more options'.",
+    "category": "shell",
+    "requiresAdmin": false,
+    "requiresRestart": true,
+    "registry": [
+      { "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-344d-4ca8-9d40-147a45b3aee9}\\InprocServer32", "name": "", "type": "KEY", "value": "" }
+    ]
+  }
+]

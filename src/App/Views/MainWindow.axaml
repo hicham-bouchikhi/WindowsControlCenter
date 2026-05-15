@@ -1,0 +1,62 @@
+<windowing:AppWindow xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     xmlns:windowing="using:FluentAvalonia.UI.Windowing"
+                     xmlns:ui="using:FluentAvalonia.UI.Controls"
+                     xmlns:vm="using:WindowsControlCenter.ViewModels"
+                     xmlns:views="using:WindowsControlCenter.Views"
+                     mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="720"
+                     x:Class="WindowsControlCenter.Views.MainWindow"
+                     x:DataType="vm:MainWindowViewModel"
+                     x:CompileBindings="True"
+                     Title="Windows Control Center"
+                     Width="1100" Height="720"
+                     MinWidth="900" MinHeight="600"
+                     TransparencyLevelHint="Mica,AcrylicBlur"
+                     Background="Transparent">
+
+    <Window.Resources>
+        <views:PageTemplateSelector x:Key="PageTemplateSelector" />
+    </Window.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0" x:Name="TopBar" Height="36">
+            <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                <TextBlock Grid.Column="0"
+                           Text="Windows Control Center"
+                           VerticalAlignment="Center"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="4"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Dry-run"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               ToolTip.Tip="When on, previewing a tweak shows its planned changes without writing them." />
+                    <ToggleSwitch IsChecked="{Binding AppState.DryRun, Mode=TwoWay}"
+                                  OnContent=""
+                                  OffContent=""
+                                  MinWidth="0"
+                                  Padding="0"
+                                  VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ui:NavigationView Grid.Row="1"
+                           x:Name="Nav"
+                           PaneDisplayMode="Left"
+                           IsBackButtonVisible="False"
+                           IsSettingsVisible="False"
+                           OpenPaneLength="220">
+
+            <ContentControl Content="{Binding CurrentPageViewModel}"
+                            ContentTemplate="{StaticResource PageTemplateSelector}" />
+
+        </ui:NavigationView>
+    </Grid>
+</windowing:AppWindow>

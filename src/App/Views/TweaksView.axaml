@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WindowsControlCenter.ViewModels"
+             xmlns:views="using:WindowsControlCenter.Views"
+             x:Class="WindowsControlCenter.Views.TweaksView"
+             x:DataType="vm:TweaksViewModel"
+             x:CompileBindings="True">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="32,24">
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Tweaks" FontSize="32" FontWeight="SemiBold" />
+            <TextBlock Text="Every registry tweak, grouped by category."
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <TextBox Grid.Row="1"
+                 Text="{Binding Filter, Mode=TwoWay}"
+                 Watermark="Filter tweaks"
+                 Margin="0,0,0,12" />
+
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl ItemsSource="{Binding Groups}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="20" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:TweakGroup">
+                        <StackPanel Spacing="8">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="16"
+                                           FontWeight="SemiBold" />
+                                <Border Background="{DynamicResource SubtleFillColorTertiaryBrush}"
+                                        CornerRadius="4"
+                                        Padding="6,1"
+                                        VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding CountLabel}"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                </Border>
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{Binding Rows}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="8" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="vm:TweakRowViewModel">
+                                        <views:TweakRow />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="3"
+                   Text="{Binding StatusLine}"
+                   Margin="0,12,0,0"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   FontSize="12" />
+    </Grid>
+</UserControl>

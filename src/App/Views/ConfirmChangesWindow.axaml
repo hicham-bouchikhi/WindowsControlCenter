@@ -1,0 +1,88 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:WindowsControlCenter.ViewModels"
+        xmlns:models="using:WindowsControlCenter.Models"
+        x:Class="WindowsControlCenter.Views.ConfirmChangesWindow"
+        x:DataType="vm:ConfirmChangesViewModel"
+        x:CompileBindings="True"
+        Title="Confirm changes"
+        Width="640" Height="520"
+        WindowStartupLocation="CenterOwner"
+        TransparencyLevelHint="Mica"
+        Background="Transparent"
+        ExtendClientAreaToDecorationsHint="True">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="24,16,24,16">
+        <TextBlock Grid.Row="0"
+                   Text="{Binding Title}"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   Margin="0,16,0,4" />
+
+        <TextBlock Grid.Row="0"
+                   Text="{Binding Intro}"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   TextWrapping="Wrap"
+                   Margin="0,52,0,0" />
+
+        <Border Grid.Row="1"
+                IsVisible="{Binding HasWarning}"
+                Background="#3F2A00"
+                BorderBrush="#F59E0B"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12,8"
+                Margin="0,12,0,0">
+            <TextBlock Text="{Binding Warning}" TextWrapping="Wrap" />
+        </Border>
+
+        <ScrollViewer Grid.Row="2" Margin="0,16,0,0">
+            <ItemsControl ItemsSource="{Binding Changes}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="6" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="models:PlannedChange">
+                        <Border CornerRadius="6"
+                                Background="{DynamicResource LayerFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                Padding="10,8">
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto">
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Target: "
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1"
+                                           Text="{Binding Target}"
+                                           FontFamily="Cascadia Mono,Consolas,monospace"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Current: "
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Current}"
+                                           FontFamily="Cascadia Mono,Consolas,monospace" />
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Next: "
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <TextBlock Grid.Row="2" Grid.Column="1"
+                                           Text="{Binding Next}"
+                                           FontFamily="Cascadia Mono,Consolas,monospace"
+                                           Foreground="#22C55E" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="8"
+                    Margin="0,16,0,0">
+            <Button Content="Close" Click="OnCancel" IsVisible="{Binding DryRun}" />
+            <Button Content="Cancel" Click="OnCancel" IsVisible="{Binding !DryRun}" />
+            <Button Content="Apply" Classes="accent" Click="OnApply" IsVisible="{Binding CanApply}" />
+        </StackPanel>
+    </Grid>
+</Window>

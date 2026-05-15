@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WindowsControlCenter.Views.AdminBadge">
+    <Border Background="#3F2A00"
+            CornerRadius="4"
+            Padding="6,1"
+            VerticalAlignment="Center"
+            ToolTip.Tip="Requires Administrator privileges to apply.">
+        <TextBlock Text="admin" FontSize="11" Foreground="#F59E0B" />
+    </Border>
+</UserControl>

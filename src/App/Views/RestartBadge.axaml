@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="WindowsControlCenter.Views.RestartBadge">
+    <Border Background="#1E293B"
+            CornerRadius="4"
+            Padding="6,1"
+            VerticalAlignment="Center"
+            ToolTip.Tip="Takes effect after a reboot.">
+        <TextBlock Text="restart" FontSize="11" Foreground="#93C5FD" />
+    </Border>
+</UserControl>

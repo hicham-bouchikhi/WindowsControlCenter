@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WindowsControlCenter.ViewModels"
+             xmlns:views="using:WindowsControlCenter.Views"
+             x:Class="WindowsControlCenter.Views.PrivacyView"
+             x:DataType="vm:PrivacyViewModel"
+             x:CompileBindings="True">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="32,24">
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Privacy" FontSize="32" FontWeight="SemiBold" />
+            <TextBlock Text="Telemetry, tracking, advertising ID, and Cortana controls."
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Tweaks}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:TweakRowViewModel">
+                        <views:TweakRow />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2"
+                   Text="{Binding StatusLine}"
+                   Margin="0,16,0,0"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   FontSize="12" />
+    </Grid>
+</UserControl>

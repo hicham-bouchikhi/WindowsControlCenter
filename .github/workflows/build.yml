@@ -1,0 +1,60 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write 
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Publish (Release, win-x64, single-file)
+        run: dotnet publish src/App/WindowsControlCenter.csproj -c Release -r win-x64
+
+      - name: Package
+        id: package
+        shell: pwsh
+        run: |
+          $src = "src/App/bin/Release/net10.0/win-x64/publish"
+          $version = if ($env:GITHUB_REF -like "refs/tags/v*") {
+              $env:GITHUB_REF -replace "^refs/tags/v", ""
+          } else {
+              "dev-$($env:GITHUB_SHA.Substring(0,7))"
+          }
+          $zip = "WindowsControlCenter-$version-win-x64.zip"
+          Compress-Archive -Path "$src/*" -DestinationPath $zip -Force
+          "zip=$zip"         | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Upload build artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: WindowsControlCenter-${{ steps.package.outputs.version }}-win-x64
+          path: ${{ steps.package.outputs.zip }}
+          retention-days: 7
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.package.outputs.zip }}
+          generate_release_notes: true

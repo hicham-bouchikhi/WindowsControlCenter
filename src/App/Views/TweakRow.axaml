@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WindowsControlCenter.ViewModels"
+             xmlns:views="using:WindowsControlCenter.Views"
+             x:Class="WindowsControlCenter.Views.TweakRow"
+             x:DataType="vm:TweakRowViewModel"
+             x:CompileBindings="True">
+
+    <Border CornerRadius="8"
+            Background="{DynamicResource LayerFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            Padding="16,12"
+            Opacity="{Binding RowOpacity}">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Panel>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                   IsVisible="{Binding IsValid}" />
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                   TextDecorations="Strikethrough"
+                                   Foreground="{DynamicResource TextFillColorDisabledBrush}"
+                                   IsVisible="{Binding !IsValid}" />
+                    </Panel>
+                    <views:AdminBadge IsVisible="{Binding RequiresAdmin}" />
+                    <views:RestartBadge IsVisible="{Binding RequiresRestart}" />
+                </StackPanel>
+                <TextBlock Text="{Binding Description}"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           FontSize="12"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding RegistryPaths}"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                           FontSize="11"
+                           FontFamily="Cascadia Code,Consolas,Courier New"
+                           TextWrapping="Wrap"
+                           Opacity="0.7" />
+                <Border Background="#33EF4444"
+                        CornerRadius="4"
+                        Padding="8,4"
+                        Margin="0,4,0,0"
+                        IsVisible="{Binding !IsValid}">
+                    <TextBlock Text="{Binding ErrorMessage}"
+                               Foreground="#EF4444"
+                               FontSize="11"
+                               TextWrapping="Wrap" />
+                </Border>
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1"
+                          IsChecked="{Binding IsOn, Mode=TwoWay}"
+                          IsEnabled="{Binding CanToggle}"
+                          OnContent="On"
+                          OffContent="Off"
+                          VerticalAlignment="Center" />
+        </Grid>
+    </Border>
+</UserControl>

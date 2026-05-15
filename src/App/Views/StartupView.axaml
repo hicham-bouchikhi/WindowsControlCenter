@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WindowsControlCenter.ViewModels"
+             xmlns:views="using:WindowsControlCenter.Views"
+             x:Class="WindowsControlCenter.Views.StartupView"
+             x:DataType="vm:StartupViewModel"
+             x:CompileBindings="True">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="32,24">
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="Startup" FontSize="32" FontWeight="SemiBold" />
+                <views:AdminBadge VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Text="Apps that launch with Windows. Disable noisy ones to speed up sign-in."
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+            <TextBox Grid.Column="0"
+                     Text="{Binding Filter, Mode=TwoWay}"
+                     Watermark="Filter by name or command"
+                     VerticalAlignment="Center" />
+            <Button Grid.Column="1"
+                    Content="Refresh"
+                    Margin="8,0,0,0"
+                    Command="{Binding ReloadCommand}"
+                    IsEnabled="{Binding !IsLoading}"
+                    VerticalAlignment="Center" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="2">
+            <ItemsControl ItemsSource="{Binding Visible}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="4" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:StartupRowViewModel">
+                        <Border CornerRadius="6"
+                                Background="{DynamicResource LayerFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                Padding="12,8"
+                                ToolTip.Tip="{Binding Command}">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock FontSize="11"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                                        <Run Text="{Binding StateLabel}" />
+                                        <Run Text=" · " />
+                                        <Run Text="{Binding Location}" />
+                                    </TextBlock>
+                                </StackPanel>
+                                <Button Grid.Column="1"
+                                        Content="Enable"
+                                        Margin="4,0,0,0"
+                                        Command="{Binding EnableCommand}"
+                                        IsEnabled="{Binding CanEnable}" />
+                                <Button Grid.Column="2"
+                                        Content="Disable"
+                                        Margin="4,0,0,0"
+                                        Command="{Binding DisableCommand}"
+                                        IsEnabled="{Binding CanDisable}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="3"
+                   Text="{Binding StatusLine}"
+                   Margin="0,12,0,0"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                   FontSize="12" />
+    </Grid>
+</UserControl>
